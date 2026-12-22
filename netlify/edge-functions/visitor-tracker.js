@@ -11,7 +11,7 @@ async function track(context, path) {
     countryCode: geo.country?.code ?? null,
     state: geo.subdivision?.name ?? null,
     city: geo.city ?? null,
-    postalCode: geo.postalCode ?? null,
+
     timezone: geo.timezone ?? null,
   };
 
@@ -23,7 +23,7 @@ async function track(context, path) {
       // Request only the required fields
       url.searchParams.set(
         "fields",
-        "success,country,country_code,region,city,postal,timezone.id",
+        "success,country,country_code,region,city,timezone.id",
       );
 
       const response = await fetch(url, {
@@ -49,7 +49,7 @@ async function track(context, path) {
             countryCode: data.country_code ?? null,
             state: data.region ?? null,
             city: data.city.trim(),
-            postalCode: data.postal ?? null,
+
             timezone: data.timezone?.id ?? null,
           };
         } else {
@@ -72,8 +72,27 @@ async function track(context, path) {
     timestamp: new Date().toISOString(),
   };
 
-  // Log analytics in Netlify
-  console.log(JSON.stringify(visitorData));
+  const token = Netlify.env.get("ANALYTICS_SECRET");
+  if (!token || token.length < 32) {
+    console.warn("analytics_not_configured");
+    return;
+  }
+  const endpoint = new URL(Netlify.env.get("ANALYTICS_ENDPOINT"));
+  if (endpoint.protocol !== "https:") return;
+  const response = await fetch(endpoint, {
+    method: "POST",
+    redirect: "error",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: "Bearer " + token,
+    },
+    body: JSON.stringify(visitorData),
+    signal: AbortSignal.timeout(10000),
+  });
+  console.log(JSON.stringify({
+    event: response.ok ? "visit_saved" : "visit_failed",
+    status: response.status, source, fallbackReason,
+  }));
 }
 
 // Netlify edge functions
@@ -82,7 +101,7 @@ export default function visitorTracker(request, context) {
     request.method === "GET" &&
     request.headers.get("accept")?.includes("text/html");
 
-  if (isPageRequest) {
+  if (isPageRequest && Netlify.env.get("ANALYTICS_SECRET")) {
     // Run analytics in the background
     context.waitUntil(
       track(context, new URL(request.url).pathname).catch(() => {
@@ -94,3 +113,4 @@ export default function visitorTracker(request, context) {
   // Returning without a response continues
   // the Netlify request chain.
 }
+

@@ -1,0 +1,5 @@
+// Publish only Blink Studio's static files.
+import { mkdir, copyFile } from "node:fs/promises";
+await mkdir("dist", { recursive: true });
+for (const name of ["index.html", "style.css", "script.js"])
+  await copyFile(name, "dist/" + name);

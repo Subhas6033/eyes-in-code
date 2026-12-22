@@ -1,0 +1,1 @@
+{"name":"eyes-in-code","private":true,"scripts":{"test":"node --test"},"dependencies":{"mongodb":"^6.21.0"},"type":"module"}
