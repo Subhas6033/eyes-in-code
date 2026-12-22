@@ -22,6 +22,7 @@ Transform ordinary portraits into animated mathematical symbol art using compute
 
 <br />
 
+[Upcoming Features](#upcoming-features) •
 [Features](#features) •
 [Getting Started](#getting-started) •
 [Architecture](#system-architecture) •
@@ -34,6 +35,33 @@ Transform ordinary portraits into animated mathematical symbol art using compute
 > _"I couldn't capture her soul, so I coded her eyes."_
 
 </div>
+
+---
+
+## Upcoming Features
+
+These features are planned for future releases. The [current features](#features) are available today.
+
+| Feature | What you’ll be able to do |
+| --- | --- |
+| **Custom Name Portraits** | Turn the letters of a name or a short message into the symbols that form a face. |
+| **Romantic Mode** | Create a portrait with heart symbols, warm colors, and a personal dedication. |
+| **Couple Mode** | Combine two portraits in a split frame and coordinate their blinks. |
+| **Developer Love Mode** | Start with a typing animation and reveal the portrait as the last line of code appears. |
+| **Custom Colors** | Choose separate colors for the symbols and background. |
+| **Matrix Rain** | Reveal the eyes through falling columns of characters. |
+| **Particle Animations** | Watch scattered symbols assemble into a portrait and drift apart again. |
+| **Natural Blinking** | Vary the time between blinks and add occasional double blinks. |
+| **Wink Animations** | Trigger a wink with the left or right eye. |
+| **Live Camera** | Turn a webcam feed into symbol art that follows your movements. |
+| **Music Integration** | Add a soundtrack, trim it to the clip, and adjust the volume. |
+| **Beat Synchronization** | Time blinks and portrait reveals to the music. |
+| **AI Caption Generator** | Generate and edit captions that match the mood of your portrait. |
+| **Instagram Reel Templates** | Frame a portrait and caption together in a vertical 9:16 layout. |
+| **GIF Export** | Save a short blinking loop as an animated GIF. |
+| **4K Video Export** | Render and export widescreen portraits at 3840 × 2160 directly in the app. |
+
+See the [full roadmap](#future-roadmap) for the development checklist.
 
 ---
 
@@ -53,6 +81,7 @@ No backend server, external API, account registration, or image upload is requir
 
 ## Table of Contents
 
+- [Upcoming Features](#upcoming-features)
 - [Overview](#overview)
 - [Features](#features)
 - [Technology Stack](#technology-stack)
@@ -1514,6 +1543,19 @@ This design enables the application to run offline without runtime dependency do
 
 ## Future Roadmap
 
+### Personalized Portraits
+
+- [ ] Custom Name Portraits using letters from a name or message.
+- [ ] Romantic Mode with heart symbols and dedications.
+- [ ] Couple Mode with two portraits and coordinated blinking.
+- [ ] Developer Love Mode with a code-typing reveal.
+- [ ] AI Caption Generator with editable suggestions.
+
+### Camera and Interaction
+
+- [ ] Live Camera mode with real-time facial landmark tracking.
+- [ ] Left-eye and right-eye wink controls.
+
 ### Animation Improvements
 
 - [ ] Natural randomized blinking intervals.
@@ -1527,6 +1569,7 @@ This design enables the application to run offline without runtime dependency do
 ### Rendering Improvements
 
 - [ ] Custom mathematical character sets.
+- [ ] Matrix Rain reveal with falling characters.
 - [ ] Binary portrait rendering.
 - [ ] Classic ASCII portrait mode.
 - [ ] Custom foreground and background colors.
@@ -1543,7 +1586,7 @@ This design enables the application to run offline without runtime dependency do
 - [ ] GIF export.
 - [ ] Audio track integration.
 - [ ] Music-synchronized blinking.
-- [ ] Vertical 9:16 export presets.
+- [ ] Vertical 9:16 export presets and Instagram Reel templates.
 - [ ] Video quality and bitrate controls.
 - [ ] Export cancellation.
 
