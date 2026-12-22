@@ -1,103 +1,162 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  />
-  <title>Blink Studio · Symbol portraits</title>
-  <link rel="stylesheet" href="style.css" />
-  <main>
-    <header>
-      <strong><i>±</i>Blink Studio</strong
-      ><small>Local processing · No uploads</small>
-      <label class="upload"
-        ><span id="choose">Choose portrait</span
-        ><input
-          id="file"
-          type="file"
-          accept="image/png,image/jpeg,image/webp,image/avif"
-      /></label>
-    </header>
-    <div id="stage">
-      <div id="empty">
-        <pre aria-hidden="true">
-       ÷×±=++×÷         ÷×++=±×÷
-    ±×π∑√÷+−=×±√×     ×√±×=−+÷√∑π×±
-  −÷×±     ∞    ±÷−   −÷±    ∞     ±×÷−
-     ×=±÷√++÷=×         ×=÷++√÷±=×
-</pre
-        >
-        <h1>Portraits in motion</h1>
-        <p id="intro">Choose a front-facing photo with both eyes open.</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blink Studio · Symbol portraits</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <aside class="upcoming-banner" aria-label="Upcoming features">
+      <div class="upcoming-container">
+        <div class="upcoming-badge">
+          <span class="upcoming-dot"></span>
+          Coming soon
+        </div>
+        <div class="upcoming-marquee">
+          <div class="upcoming-track">
+            <div class="upcoming-list">
+              <span>Custom Name Portraits</span>
+              <span>Romantic Mode</span>
+              <span>Music Integration</span>
+              <span>Beat Synchronization</span>
+              <span>Couple Mode</span>
+              <span>Matrix Rain</span>
+              <span>Particle Animations</span>
+              <span>Custom Colors</span>
+              <span>Natural Blinking</span>
+              <span>Wink Animations</span>
+              <span>Live Camera</span>
+              <span>Instagram Reel Templates</span>
+              <span>GIF Export</span>
+              <span>4K Video Export</span>
+              <span>AI Caption Generator</span>
+              <span>Developer Love Mode</span>
+            </div>
+            <div class="upcoming-list" aria-hidden="true">
+              <span>Custom Name Portraits</span>
+              <span>Romantic Mode</span>
+              <span>Music Integration</span>
+              <span>Beat Synchronization</span>
+              <span>Couple Mode</span>
+              <span>Matrix Rain</span>
+              <span>Particle Animations</span>
+              <span>Custom Colors</span>
+              <span>Natural Blinking</span>
+              <span>Wink Animations</span>
+              <span>Live Camera</span>
+              <span>Instagram Reel Templates</span>
+              <span>GIF Export</span>
+              <span>4K Video Export</span>
+              <span>AI Caption Generator</span>
+              <span>Developer Love Mode</span>
+            </div>
+          </div>
+        </div>
       </div>
-      <canvas
-        hidden
-        aria-label="Animated symbol portrait. Click to blink."
-      ></canvas>
-    </div>
-    <fieldset id="tools" hidden>
-      <div class="bar">
-        <button id="pause">Pause</button><button id="blink">Blink now</button>
-        <label
-          >Crop<select id="crop">
-            <option value="strip">Eyes</option>
-            <option value="face">Face</option>
-          </select></label
-        >
-        <label
-          >Interval<select id="period">
-            <option value="1">1 s</option>
-            <option value="2">2 s</option>
-            <option value="3" selected>3 s</option>
-            <option value="4">4 s</option>
-            <option value="5">5 s</option>
-            <option value="8">8 s</option>
-          </select></label
-        >
-        <label
-          >Symbols<select id="size">
-            <option value="15">Fine</option>
-            <option value="21" selected>Medium</option>
-            <option value="29">Large</option>
-          </select></label
-        >
-        <label
-          >Format<select id="format">
-            <option value="mp4">MP4</option>
-            <option value="webm">WebM</option>
-          </select></label
-        ><button id="full">Fullscreen</button>
+    </aside>
+
+    <main>
+      <header>
+        <div class="brand">
+          <strong><i>±</i>Blink Studio</strong>
+          <small>Local processing · No uploads</small>
+        </div>
+        <label class="upload">
+          <span id="choose">Choose portrait</span>
+          <input
+            id="file"
+            type="file"
+            accept="image/png,image/jpeg,image/webp,image/avif"
+          />
+        </label>
+      </header>
+
+      <div id="stage">
+        <div id="empty">
+          <pre aria-hidden="true">
+   ÷×±=++×÷         ÷×++=±×÷
+±×π∑√÷+−=×±√×     ×√±×=−+÷√∑π×±
+−÷×±    ∞    ±÷−   −÷±    ∞    ±×÷−
+ ×=±÷√++÷=×         ×=÷++√÷±=×</pre
+          >
+          <h1>Portraits in motion</h1>
+          <p id="intro">Choose a front-facing photo with both eyes open.</p>
+          <label class="upload cta" for="file">Upload a photo</label>
+        </div>
+        <canvas
+          hidden
+          aria-label="Animated symbol portrait. Click to blink."
+        ></canvas>
       </div>
-    </fieldset>
-    <section id="result" hidden>
-      <p>Export preview</p>
-      <video id="preview" playsinline muted controls loop></video>
-    </section>
-    <footer>
-      <span role="status" id="hint">
-        JPEG, PNG, WebP or AVIF · Works offline
-      </span>
 
-      <a hidden id="download">Download video</a>
-      <button id="save" hidden>Export video</button>
-    </footer>
+      <fieldset id="tools" hidden>
+        <div class="bar">
+          <button id="pause">Pause</button>
+          <button id="blink">Blink now</button>
+          <label
+            >Crop
+            <select id="crop">
+              <option value="strip">Eyes</option>
+              <option value="face">Face</option>
+            </select></label
+          >
+          <label
+            >Interval
+            <select id="period">
+              <option value="1">1 s</option>
+              <option value="2">2 s</option>
+              <option value="3" selected>3 s</option>
+              <option value="4">4 s</option>
+              <option value="5">5 s</option>
+              <option value="8">8 s</option>
+            </select></label
+          >
+          <label
+            >Symbols
+            <select id="size">
+              <option value="15">Fine</option>
+              <option value="21" selected>Medium</option>
+              <option value="29">Large</option>
+            </select></label
+          >
+          <label
+            >Format
+            <select id="format">
+              <option value="mp4">MP4</option>
+              <option value="webm">WebM</option>
+            </select></label
+          >
+          <button id="full">Fullscreen</button>
+        </div>
+      </fieldset>
 
-    <section id="result" hidden>
-      <p>Export preview</p>
-      <video id="preview" playsinline muted controls loop></video>
-    </section>
+      <section id="result" hidden>
+        <p>Export preview</p>
+        <video id="preview" playsinline muted controls loop></video>
+      </section>
 
-    <div class="developer-credit">
-      Developed by
-      <a
-        href="https://subhas.vercel.app/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Subhas
-      </a>
-    </div>
-  </main>
+      <footer>
+        <span role="status" id="hint">
+          JPEG, PNG, WebP or AVIF · Works offline
+        </span>
+        <div class="actions">
+          <a hidden id="download">Download video</a>
+          <button id="save" hidden>Export video</button>
+        </div>
+      </footer>
 
-  <script src="script.js"></script>
+      <div class="developer-credit">
+        Developed by
+        <a
+          href="https://subhas.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Subhas</a
+        >
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
 </html>

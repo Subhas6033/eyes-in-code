@@ -1,0 +1,10 @@
+[build]
+  publish = "."
+
+[[edge_functions]]
+  function = "visitor-tracker"
+  path = "/"
+
+[[edge_functions]]
+  function = "visitor-tracker"
+  path = "/index.html"
