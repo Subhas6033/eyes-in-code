@@ -2,161 +2,578 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Blink Studio · Symbol portraits</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Blink Studio — Symbol portrait editor</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <aside class="upcoming-banner" aria-label="Upcoming features">
-      <div class="upcoming-container">
-        <div class="upcoming-badge">
-          <span class="upcoming-dot"></span>
-          Coming soon
-        </div>
-        <div class="upcoming-marquee">
-          <div class="upcoming-track">
-            <div class="upcoming-list">
-              <span>Custom Name Portraits</span>
-              <span>Romantic Mode</span>
-              <span>Music Integration</span>
-              <span>Beat Synchronization</span>
-              <span>Couple Mode</span>
-              <span>Matrix Rain</span>
-              <span>Particle Animations</span>
-              <span>Custom Colors</span>
-              <span>Natural Blinking</span>
-              <span>Wink Animations</span>
-              <span>Live Camera</span>
-              <span>Instagram Reel Templates</span>
-              <span>GIF Export</span>
-              <span>4K Video Export</span>
-              <span>AI Caption Generator</span>
-              <span>Developer Love Mode</span>
-            </div>
-            <div class="upcoming-list" aria-hidden="true">
-              <span>Custom Name Portraits</span>
-              <span>Romantic Mode</span>
-              <span>Music Integration</span>
-              <span>Beat Synchronization</span>
-              <span>Couple Mode</span>
-              <span>Matrix Rain</span>
-              <span>Particle Animations</span>
-              <span>Custom Colors</span>
-              <span>Natural Blinking</span>
-              <span>Wink Animations</span>
-              <span>Live Camera</span>
-              <span>Instagram Reel Templates</span>
-              <span>GIF Export</span>
-              <span>4K Video Export</span>
-              <span>AI Caption Generator</span>
-              <span>Developer Love Mode</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </aside>
-
-    <main>
-      <header>
-        <div class="brand">
-          <strong><i>±</i>Blink Studio</strong>
-          <small>Local processing · No uploads</small>
-        </div>
-        <label class="upload">
-          <span id="choose">Choose portrait</span>
-          <input
-            id="file"
-            type="file"
-            accept="image/png,image/jpeg,image/webp,image/avif"
-          />
-        </label>
-      </header>
-
-      <div id="stage">
-        <div id="empty">
-          <pre aria-hidden="true">
-   ÷×±=++×÷         ÷×++=±×÷
-±×π∑√÷+−=×±√×     ×√±×=−+÷√∑π×±
-−÷×±    ∞    ±÷−   −÷±    ∞    ±×÷−
- ×=±÷√++÷=×         ×=÷++√÷±=×</pre
-          >
-          <h1>Portraits in motion</h1>
-          <p id="intro">Choose a front-facing photo with both eyes open.</p>
-          <label class="upload cta" for="file">Upload a photo</label>
-        </div>
-        <canvas
-          hidden
-          aria-label="Animated symbol portrait. Click to blink."
-        ></canvas>
-      </div>
-
-      <fieldset id="tools" hidden>
-        <div class="bar">
-          <button id="pause">Pause</button>
-          <button id="blink">Blink now</button>
-          <label
-            >Crop
-            <select id="crop">
-              <option value="strip">Eyes</option>
-              <option value="face">Face</option>
-            </select></label
-          >
-          <label
-            >Interval
-            <select id="period">
-              <option value="1">1 s</option>
-              <option value="2">2 s</option>
-              <option value="3" selected>3 s</option>
-              <option value="4">4 s</option>
-              <option value="5">5 s</option>
-              <option value="8">8 s</option>
-            </select></label
-          >
-          <label
-            >Symbols
-            <select id="size">
-              <option value="15">Fine</option>
-              <option value="21" selected>Medium</option>
-              <option value="29">Large</option>
-            </select></label
-          >
-          <label
-            >Format
-            <select id="format">
-              <option value="mp4">MP4</option>
-              <option value="webm">WebM</option>
-            </select></label
-          >
-          <button id="full">Fullscreen</button>
-        </div>
-      </fieldset>
-
-      <section id="result" hidden>
-        <p>Export preview</p>
-        <video id="preview" playsinline muted controls loop></video>
-      </section>
-
-      <footer>
-        <span role="status" id="hint">
-          JPEG, PNG, WebP or AVIF · Works offline
-        </span>
-        <div class="actions">
-          <a hidden id="download">Download video</a>
-          <button id="save" hidden>Export video</button>
-        </div>
-      </footer>
-
-      <div class="developer-credit">
-        Developed by
-        <a
-          href="https://subhas.vercel.app/"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Subhas</a
+    <header>
+      <h1><i aria-hidden="true">±</i>Blink Studio</h1>
+      <span class="privacy"
+        ><!-- @license lucide-static v1.96.0 - ISC -->
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-lock-keyhole"
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
         >
-      </div>
-    </main>
+          <circle cx="12" cy="16" r="1" />
+          <rect x="3" y="10" width="18" height="12" rx="2" />
+          <path d="M7 10V7a5 5 0 0 1 10 0v3" />
+        </svg>
+        Local processing · No uploads</span
+      ><button aria-label="Guide" id="help" class="plain">
+        <!-- @license lucide-static v1.96.0 - ISC -->
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-circle-help"
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
+          <path d="M12 17h.01" />
+        </svg>
+        <span>Guide</span></button
+      ><button class="primary" id="exportBtn">
+        <!-- @license lucide-static v1.96.0 - ISC -->
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-download"
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 15V3" />
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <path d="m7 10 5 5 5-5" />
+        </svg>
+        Export
+      </button>
+    </header>
+    <main>
+      <section>
+        <div class="bar">
+          <input
+            type="file"
+            hidden
+            id="photo"
+            accept="image/jpeg,image/png,image/webp,image/avif"
+          /><button id="upload">
+            <!-- @license lucide-static v1.96.0 - ISC -->
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-image-up"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21"
+              />
+              <path d="m14 19.5 3-3 3 3" />
+              <path d="M17 22v-5.5" />
+              <circle cx="9" cy="9" r="2" />
+            </svg>
+            Upload portrait</button
+          ><button id="camera" title="Live camera">
+            <!-- @license lucide-static v1.96.0 - ISC -->
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-video"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"
+              />
+              <rect x="2" y="6" width="14" height="12" rx="2" />
+            </svg></button
+          ><button id="pair" title="Add second portrait">
+            <!-- @license lucide-static v1.96.0 - ISC -->
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-users-round"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M18 21a8 8 0 0 0-16 0" />
+              <circle cx="10" cy="8" r="5" />
+              <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" />
+            </svg>
+            <span>Couple</span>
+          </button>
+          <select aria-label="Frame shape" id="ratio">
+            <option value="1.77777778">16:9 Landscape</option>
+            <option value="1">1:1 Square</option>
+            <option value="0.5625">9:16 Reel</option>
+            <option value="0.8">4:5 Portrait</option>
+          </select>
+        </div>
+        <div id="stage">
+          <canvas
+            width="1280"
+            height="720"
+            aria-label="Animated symbol portrait"
+          ></canvas
+          ><span id="badge">Sample portrait</span>
+          <div role="status" hidden id="notice"></div>
+        </div>
+        <div class="bar player">
+          <button id="play" title="Play or pause">
+            <!-- @license lucide-static v1.96.0 - ISC -->
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-pause"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="14" y="3" width="5" height="18" rx="1" />
+              <rect x="5" y="3" width="5" height="18" rx="1" />
+            </svg></button
+          ><time id="clock">0:00</time
+          ><input
+            type="range"
+            id="seek"
+            aria-label="Playback position"
+            min="0"
+            max="8"
+            value="0"
+            step=".01"
+          /><time id="total">0:08</time
+          ><button class="plain" id="full" title="Fullscreen">
+            <!-- @license lucide-static v1.96.0 - ISC -->
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-maximize"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+              <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+              <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+              <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+            </svg>
+          </button>
+        </div>
+      </section>
+      <aside>
+        <div class="bar title">
+          <h2>
+            <!-- @license lucide-static v1.96.0 - ISC -->
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-sliders-horizontal"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M10 5H3" />
+              <path d="M12 19H3" />
+              <path d="M14 3v4" />
+              <path d="M16 17v4" />
+              <path d="M21 12h-9" />
+              <path d="M21 19h-5" />
+              <path d="M21 5h-7" />
+              <path d="M8 10v4" />
+              <path d="M8 12H3" />
+            </svg>
+            Adjustments
+          </h2>
+          <button id="reset" class="plain" title="Reset adjustments">
+            <!-- @license lucide-static v1.96.0 - ISC -->
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-rotate-ccw"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+          </button>
+        </div>
+        <nav>
+          <button class="active">
+            <!-- @license lucide-static v1.96.0 - ISC -->
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-palette"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"
+              />
+              <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+              <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+              <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+              <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+            </svg>
+            Style</button
+          ><button>
+            <!-- @license lucide-static v1.96.0 - ISC -->
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-activity"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"
+              />
+            </svg>
+            Motion</button
+          ><button>
+            <!-- @license lucide-static v1.96.0 - ISC -->
+            <svg
+              aria-hidden="true"
+              class="lucide lucide-music-2"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m19 6-5.2-3.9a.5.5 0 0 0-.8.4V18" />
+              <circle cx="9" cy="18" r="4" />
+            </svg>
+            Audio
+          </button>
+        </nav>
+        <form id="controls" onsubmit="return false;">
+          <div class="panel">
+            <h3>Symbol set</h3>
+            <div id="sets"></div>
+            <label id="customRow" hidden
+              >Letters or symbols<input
+                id="letters"
+                maxlength="50"
+                value="Blink"
+            /></label>
+            <h3>Appearance</h3>
+            <div id="quick">
+              <label
+                >Crop<select id="crop">
+                  <option>Face</option>
+                  <option>Eyes</option>
+                </select></label
+              >
+              <label
+                >Symbol size<select id="symbolSize">
+                  <option value="85">Fine</option>
+                  <option selected value="58">Medium</option>
+                  <option value="26">Large</option>
+                  <option value="custom" disabled>Custom</option>
+                </select></label
+              >
+            </div>
+            <div id="ranges"></div>
+            <h3>Colors</h3>
+            <div class="colors">
+              <label
+                >Symbols
+                <div>
+                  <input
+                    id="fg"
+                    type="color"
+                    value="#ffffff"
+                  /><output></output></div></label
+              ><label
+                >Background
+                <div>
+                  <input
+                    id="bg"
+                    type="color"
+                    value="#000000"
+                  /><output></output></div
+              ></label>
+            </div>
+            <div id="swatches"></div>
 
+            <h3>Caption</h3>
+            <input
+              aria-label="Caption"
+              id="caption"
+              maxlength="65"
+              placeholder="Add a dedication…"
+            /><button type="button" id="suggest">
+              <!-- @license lucide-static v1.96.0 - ISC -->
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-sparkles"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"
+                />
+                <path d="M20 2v4" />
+                <path d="M22 4h-4" />
+                <circle cx="4" cy="20" r="2" />
+              </svg>
+              Suggest caption</button
+            ><small id="origin"></small>
+          </div>
+          <div class="panel" hidden>
+            <label
+              >Animation<select id="effect">
+                <option>Classic</option>
+                <option>Matrix rain</option>
+                <option>Particles</option>
+                <option>Developer love</option>
+              </select></label
+            >
+            <label
+              >Blink pattern<select id="pattern">
+                <option>Natural</option>
+                <option>Regular</option>
+                <option>Double</option>
+                <option>Wink left</option>
+                <option>Wink right</option>
+                <option>Still</option>
+              </select></label
+            >
+            <div id="motion"></div>
+            <div class="bar">
+              <button type="button" id="left">Wink left</button
+              ><button type="button" id="blink">Blink</button
+              ><button type="button" id="right">Wink right</button>
+            </div>
+            <p>
+              Use the pattern menu for exported winks. The buttons preview a
+              single gesture.
+            </p>
+          </div>
+          <div class="panel" hidden>
+            <label
+              >Soundtrack<input type="file" accept="audio/*" id="song"
+            /></label>
+            <div id="mix"></div>
+            <label
+              ><input type="checkbox" id="sync" /> Sync blinks and reveals to
+              beats</label
+            >
+            <p id="track">
+              Choose your own audio. Playback starts at the trim point and ends
+              with the clip. Select WebM to include sound.
+            </p>
+            <button type="button" id="clear">Remove track</button>
+          </div>
+        </form>
+      </aside>
+    </main>
+    <footer>
+      Developed by
+      <a href="https://subhas.vercel.app/" target="_blank" rel="noopener"
+        >Subhas</a
+      >
+    </footer>
+    <dialog id="guide">
+      <button class="plain close" aria-label="Close">
+        <!-- @license lucide-static v1.96.0 - ISC -->
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-x"
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+      <h2>Make a symbol portrait</h2>
+      <p>
+        Upload or drop a front-facing photo with both eyes visible. Use JPEG,
+        PNG, WebP or AVIF up to 32 MB.
+      </p>
+      <p>
+        Choose Couple for a second face, or use the camera to follow your
+        movements. Camera mode uses your real blinks. Stop the camera to freeze
+        a frame for animation and export.
+      </p>
+      <p>
+        Choose a symbol set, adjust the detail and switch to Motion for reveals.
+        Click the portrait to blink. Press Space to pause or resume. Edit the
+        caption in Style.
+      </p>
+      <p>
+        Portraits and sound stay on this device. Use localhost or HTTPS for
+        camera and video features.
+      </p>
+    </dialog>
+    <dialog id="save">
+      <button class="plain close" aria-label="Close">
+        <!-- @license lucide-static v1.96.0 - ISC -->
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-x"
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+      <h2>Export portrait</h2>
+      <label
+        >Format<select id="format">
+          <option>MP4</option>
+          <option>WebM</option>
+          <option>GIF</option>
+          <option>PNG</option>
+        </select></label
+      >
+      <label
+        >Resolution<select id="size">
+          <option value="1080">Full HD</option>
+          <option value="720">HD</option>
+          <option value="2160">4K UHD</option>
+        </select></label
+      >
+      <label
+        >Frame rate<select id="fps">
+          <option>30</option>
+          <option>24</option>
+          <option>15</option>
+        </select></label
+      >
+      <p id="spec"></p>
+      <button id="render" class="primary">
+        <!-- @license lucide-static v1.96.0 - ISC -->
+        <svg
+          aria-hidden="true"
+          class="lucide lucide-download"
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 15V3" />
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <path d="m7 10 5 5 5-5" />
+        </svg>
+        Download
+      </button>
+      <p role="status" id="progress"></p>
+      <video id="check" hidden controls playsinline></video
+      ><a id="again" hidden>Download again</a>
+    </dialog>
+    <script src="vendor.js"></script>
+    <script src="gif.js"></script>
+    <script src="portrait.js"></script>
     <script src="script.js"></script>
+    <script src="export.js"></script>
   </body>
 </html>
